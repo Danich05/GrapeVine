@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrapeVine Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <path d="M16 7 C17 3, 21 2, 23 4" stroke="#4ade80" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M15 7 C12 4, 9 4, 8 6" stroke="#22c55e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="11" cy="12" r="4" fill="#a855f7"/>
+            <circle cx="20" cy="12" r="4" fill="#c084fc"/>
+            <circle cx="15.5" cy="17.5" r="4.1" fill="#9333ea"/>
+            <circle cx="10.5" cy="21" r="3.6" fill="#7e22ce"/>
+            <circle cx="20.5" cy="21" r="3.6" fill="#a855f7"/>
+            <circle cx="15.5" cy="25.5" r="3.6" fill="#c084fc"/>
+            <circle cx="14.2" cy="16.2" r="1.1" fill="#f3e8ff" opacity="0.7"/>
+            <circle cx="18.8" cy="10.7" r="1" fill="#f3e8ff" opacity="0.7"/>
+          </svg>
+        </div>
+        <span class="brand-name">GrapeVine</span>
+        <input id="graph-name" class="graph-name-input" type="text" value="Unity Player Mover" title="Rename Vineyard" />
+      </div>
+
+      <div class="toolbar-group">
+        <select id="example-select" class="tb-select" title="Load starter example">
+          <option value="">Examples...</option>
+          <option value="coin_collector">Coin Collector (Game)</option>
+          <option value="unity_player_move">Unity Player Mover</option>
+          <option value="score_branch">Score &amp; Branch</option>
+          <option value="countdown_loop">Harvest Loop</option>
+          <option value="hello_world">Hello GrapeVine</option>
+        </select>
+        <button id="btn-new" class="tb-btn" title="New blank Vineyard">New</button>
+        <button id="btn-open" class="tb-btn" title="Open .gv file">Open</button>
+        <button id="btn-save" class="tb-btn" title="Save .gv file (Ctrl+S)">Save</button>
+        <button id="btn-custom-bunch" class="tb-btn accent-subtle" title="Add a blank Custom Bunch">+ Bunch</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-undo" class="tb-btn icon-btn" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btn-redo" class="tb-btn icon-btn" title="Redo (Ctrl+Y)">↷</button>
+        <button id="btn-fit" class="tb-btn" title="Fit graph to view">Fit</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-mode" class="tb-btn accent-subtle" title="Switch between Simple (Beginner) and Pro mode">Simple Mode</button>
+        <button id="btn-tutorial" class="tb-btn" title="Step-by-step interactive tutorials">Tutorial</button>
+        <button id="btn-docs" class="tb-btn" title="Open Beginner &amp; Advanced Documentation">Docs</button>
+      </div>
+
+      <div class="toolbar-spacer"></div>
+
+      <div class="toolbar-group">
+        <label class="tb-inline-label" for="tick-count" title="Number of On Update ticks to simulate">Ticks</label>
+        <input id="tick-count" class="tb-num" type="number" min="0" max="50" value="3" />
+        <button id="btn-run" class="tb-btn run-btn" title="Run graph simulator (F5)">▶ Run</button>
+      </div>
+
+      <div class="toolbar-group">
+        <select id="target-select" class="tb-select target-select" title="Transpiler target language"></select>
+        <button id="btn-export" class="tb-btn export-btn" title="Export single transpiled file">Export</button>
+        <button id="btn-export-project" class="tb-btn" title="Export a complete project folder for this engine">Export Project</button>
+      </div>
+    </header>
+
+    <!-- Main 3-column Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar: Bunch Palette & Variables -->
+      <aside class="sidebar sidebar-left">
+        <div class="sidebar-tabs">
+          <button class="side-tab active" data-side="palette">Bunches</button>
+          <button class="side-tab" data-side="variables">Variables</button>
+          <button class="side-tab" data-side="settings">Target</button>
+        </div>
+
+        <div id="side-palette" class="side-panel active">
+          <div class="search-wrap">
+            <input id="palette-search" type="search" placeholder="Search bunches &amp; grapes..." />
+          </div>
+          <div id="palette-list" class="palette-list"></div>
+          <div class="sidebar-footer">
+            <button id="btn-load-pack" class="tb-btn full-width" title="Import custom node pack (.json)">+ Import Node Pack</button>
+          </div>
+        </div>
+
+        <div id="side-variables" class="side-panel">
+          <div class="panel-header-row">
+            <span class="panel-label">Graph Variables</span>
+            <button id="btn-add-var" class="mini-btn">+ Add</button>
+          </div>
+          <div id="variables-list" class="variables-list"></div>
+        </div>
+
+        <div id="side-settings" class="side-panel">
+          <div class="inspector-section">
+            <div class="panel-label">Vineyard Metadata</div>
+            <label class="field-label">Description
+              <textarea id="meta-desc" rows="2" placeholder="What does this Vineyard do?"></textarea>
+            </label>
+            <label class="field-label">Class Name
+              <input id="meta-class" type="text" placeholder="PlayerMover" />
+            </label>
+            <label class="field-label">Namespace / Package
+              <input id="meta-namespace" type="text" placeholder="GrapeVine.Generated" />
+            </label>
+            <label class="field-label">Base Class / Node
+              <input id="meta-base" type="text" placeholder="MonoBehaviour" />
+            </label>
+          </div>
+          <div class="inspector-section">
+            <div class="panel-label">Legend: Grape Types</div>
+            <div id="type-legend" class="type-legend"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive Canvas -->
+      <main class="canvas-area">
+        <div id="canvas-viewport" class="canvas-viewport" tabindex="0">
+          <div id="canvas-stage" class="canvas-stage">
+            <svg id="vines-layer" class="vines-layer"></svg>
+            <div id="nodes-layer" class="nodes-layer"></div>
+            <div id="vine-values-layer" class="vine-values-layer"></div>
+          </div>
+          <div id="tutorial-bar" class="tutorial-bar hidden"></div>
+          <div id="empty-canvas-overlay" class="empty-canvas-overlay hidden">
+            <h3>Start a New Vineyard</h3>
+            <p>Pick a quick starter or drag blocks from the left sidebar.</p>
+            <div class="quick-start-grid">
+              <button id="qs-hello" class="qs-btn">Hello World (Start → Print)</button>
+              <button id="qs-move" class="qs-btn">Key Press → Move Object</button>
+              <button id="qs-coin" class="qs-btn">Coin Collector Game</button>
+              <button id="qs-docs" class="qs-btn">Open Beginner Guide</button>
+            </div>
+          </div>
+          <div id="suggest-menu" class="suggest-menu hidden"></div>
+          <div id="context-menu" class="context-menu hidden"></div>
+          <div id="toast" class="toast hidden"></div>
+        </div>
+
+        <!-- Bottom Drawer -->
+        <section id="bottom-drawer" class="bottom-drawer">
+          <div class="drawer-header">
+            <div class="drawer-tabs">
+              <button class="drawer-tab active" data-tab="english">Plain English</button>
+              <button class="drawer-tab" data-tab="code">Code Output</button>
+              <button class="drawer-tab" data-tab="console">Console <span id="console-badge" class="badge hidden">0</span></button>
+              <button class="drawer-tab" data-tab="ir">Graph IR (.gv)</button>
+            </div>
+            <div class="drawer-actions">
+              <button id="btn-copy-code" class="mini-btn" title="Copy code / IR">Copy</button>
+              <button id="btn-apply-ir" class="mini-btn hidden" title="Apply edited IR JSON">Apply IR</button>
+              <button id="btn-clear-console" class="mini-btn hidden">Clear</button>
+              <button id="btn-toggle-drawer" class="mini-btn" title="Collapse/expand drawer">▾</button>
+            </div>
+          </div>
+          <div class="drawer-body">
+            <div id="tab-english" class="drawer-pane active">
+              <pre id="english-output" class="english-output"></pre>
+            </div>
+            <div id="tab-code" class="drawer-pane">
+              <pre id="code-output" class="code-output"></pre>
+            </div>
+            <div id="tab-console" class="drawer-pane">
+              <div id="console-output" class="console-output"></div>
+            </div>
+            <div id="tab-ir" class="drawer-pane">
+              <textarea id="ir-editor" class="ir-editor" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Bunch & Grape Inspector -->
+      <aside class="sidebar sidebar-right">
+        <div class="sidebar-header">
+          <span class="panel-label">Inspector</span>
+          <span id="inspector-kind" class="inspector-pill">Empty</span>
+        </div>
+        <div id="inspector-content" class="inspector-content">
+          <div class="empty-state">
+            <p>Select a <strong>Bunch</strong> or click any <strong>Grape</strong> inside a bunch to inspect and edit its properties.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <span class="status-item status-brand">GrapeVine</span>
+      <span id="hud-stats" class="status-item">0 bunches · 0 vines</span>
+      <span class="status-spacer"></span>
+      <span class="status-item status-hint">Drag ports to wire · Drop on empty space for suggestions · F5 to Run</span>
+      <span id="hud-zoom" class="status-item">100%</span>
+    </footer>
+  </div>
+
+  <!-- Documentation Modal -->
+  <div id="docs-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog" role="dialog" aria-labelledby="docs-title">
+      <div class="modal-header">
+        <span id="docs-title" class="modal-title">GrapeVine Documentation</span>
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-doc="beginner">Beginner Guide</button>
+          <button class="modal-tab" data-doc="advanced">Advanced / Coder Docs</button>
+        </div>
+        <button id="btn-close-docs" class="mini-btn">Close</button>
+      </div>
+      <div id="docs-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs for browser fallback -->
+  <input id="file-open-input" type="file" accept=".gv,.json" class="hidden" />
+  <input id="pack-open-input" type="file" accept=".json" class="hidden" />
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

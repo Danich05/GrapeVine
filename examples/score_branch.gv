@@ -1,0 +1,71 @@
+{
+  "format": "grapevine/1.0",
+  "name": "Score & Branch",
+  "description": "Adds bonus points to a score variable and branches based on threshold.",
+  "target": "python",
+  "metadata": {
+    "author": "GrapeVine",
+    "version": "1.0.0",
+    "className": "ScoreEvaluator",
+    "namespace": "Game.Logic",
+    "baseClass": "MonoBehaviour"
+  },
+  "variables": [
+    { "id": "v_score", "name": "score", "dataType": "int", "defaultValue": 85, "exposed": true }
+  ],
+  "nodes": [
+    { "id": "s1", "type": "event.start", "title": "On Start", "category": "Events", "position": { "x": 60, "y": 120 }, "grapes": [
+      { "id": "g1", "name": "next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+    ]},
+    { "id": "s2", "type": "var.get", "title": "Get score", "category": "Values", "position": { "x": 40, "y": 260 }, "grapes": [
+      { "id": "g2a", "name": "varName", "kind": "property", "direction": "local", "dataType": "string", "value": "score", "properties": {} },
+      { "id": "g2b", "name": "value", "kind": "data", "direction": "out", "dataType": "any", "properties": {} }
+    ]},
+    { "id": "s3", "type": "math.binary", "title": "Add Bonus", "category": "Math", "position": { "x": 290, "y": 260 }, "grapes": [
+      { "id": "g3op", "name": "op", "kind": "property", "direction": "local", "dataType": "string", "value": "+", "properties": { "enum": ["+", "-", "*", "/", "%", "^"] } },
+      { "id": "g3a", "name": "a", "kind": "data", "direction": "in", "dataType": "float", "value": 0, "properties": {} },
+      { "id": "g3b", "name": "b", "kind": "data", "direction": "in", "dataType": "float", "value": 20, "properties": {} },
+      { "id": "g3r", "name": "result", "kind": "data", "direction": "out", "dataType": "float", "properties": {} }
+    ]},
+    { "id": "s4", "type": "var.set", "title": "Set score", "category": "Values", "position": { "x": 300, "y": 100 }, "grapes": [
+      { "id": "g4in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "g4out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "g4n", "name": "varName", "kind": "property", "direction": "local", "dataType": "string", "value": "score", "properties": {} },
+      { "id": "g4v", "name": "value", "kind": "data", "direction": "in", "dataType": "any", "value": 0, "properties": {} }
+    ]},
+    { "id": "s5", "type": "logic.compare", "title": "Is High Score?", "category": "Logic", "position": { "x": 560, "y": 290 }, "grapes": [
+      { "id": "g5op", "name": "op", "kind": "property", "direction": "local", "dataType": "string", "value": ">=", "properties": { "enum": ["==", "!=", "<", "<=", ">", ">="] } },
+      { "id": "g5a", "name": "a", "kind": "data", "direction": "in", "dataType": "any", "value": 0, "properties": {} },
+      { "id": "g5b", "name": "b", "kind": "data", "direction": "in", "dataType": "any", "value": 100, "properties": {} },
+      { "id": "g5r", "name": "result", "kind": "data", "direction": "out", "dataType": "bool", "properties": {} }
+    ]},
+    { "id": "s6", "type": "control.branch", "title": "Branch (If)", "category": "Control", "position": { "x": 590, "y": 100 }, "grapes": [
+      { "id": "g6in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "g6c", "name": "condition", "kind": "data", "direction": "in", "dataType": "bool", "value": true, "properties": {} },
+      { "id": "g6t", "name": "then", "kind": "flow", "direction": "out", "dataType": "flow", "properties": { "color": "#4ade80" } },
+      { "id": "g6e", "name": "else", "kind": "flow", "direction": "out", "dataType": "flow", "properties": { "color": "#fb7185" } }
+    ]},
+    { "id": "s7", "type": "io.log", "title": "Win Log", "category": "I/O", "position": { "x": 870, "y": 60 }, "grapes": [
+      { "id": "g7in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "g7out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "g7m", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "New high score!", "properties": {} },
+      { "id": "g7l", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+    ]},
+    { "id": "s8", "type": "io.log", "title": "Retry Log", "category": "I/O", "position": { "x": 870, "y": 240 }, "grapes": [
+      { "id": "g8in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "g8out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "g8m", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "Keep trying!", "properties": {} },
+      { "id": "g8l", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "warn", "properties": { "enum": ["info", "warn", "error"] } }
+    ]}
+  ],
+  "vines": [
+    { "id": "sv1", "from": { "nodeId": "s1", "grapeId": "g1" }, "to": { "nodeId": "s4", "grapeId": "g4in" }, "kind": "flow" },
+    { "id": "sv2", "from": { "nodeId": "s2", "grapeId": "g2b" }, "to": { "nodeId": "s3", "grapeId": "g3a" }, "kind": "data" },
+    { "id": "sv3", "from": { "nodeId": "s3", "grapeId": "g3r" }, "to": { "nodeId": "s4", "grapeId": "g4v" }, "kind": "data" },
+    { "id": "sv4", "from": { "nodeId": "s4", "grapeId": "g4out" }, "to": { "nodeId": "s6", "grapeId": "g6in" }, "kind": "flow" },
+    { "id": "sv5", "from": { "nodeId": "s2", "grapeId": "g2b" }, "to": { "nodeId": "s5", "grapeId": "g5a" }, "kind": "data" },
+    { "id": "sv6", "from": { "nodeId": "s5", "grapeId": "g5r" }, "to": { "nodeId": "s6", "grapeId": "g6c" }, "kind": "data" },
+    { "id": "sv7", "from": { "nodeId": "s6", "grapeId": "g6t" }, "to": { "nodeId": "s7", "grapeId": "g7in" }, "kind": "flow" },
+    { "id": "sv8", "from": { "nodeId": "s6", "grapeId": "g6e" }, "to": { "nodeId": "s8", "grapeId": "g8in" }, "kind": "flow" }
+  ]
+}

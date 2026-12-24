@@ -1,0 +1,53 @@
+{
+  "format": "grapevine/1.0",
+  "name": "Harvest Loop",
+  "description": "Loops through grape bunches and logs each harvest step.",
+  "target": "c",
+  "metadata": {
+    "author": "GrapeVine",
+    "version": "1.0.0",
+    "className": "HarvestLoop",
+    "namespace": "GrapeVine.Demo",
+    "baseClass": "MonoBehaviour"
+  },
+  "variables": [],
+  "nodes": [
+    { "id": "l1", "type": "event.start", "title": "On Start", "category": "Events", "position": { "x": 80, "y": 120 }, "grapes": [
+      { "id": "lg1", "name": "next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+    ]},
+    { "id": "l2", "type": "control.loop", "title": "For Loop", "category": "Control", "position": { "x": 320, "y": 120 }, "grapes": [
+      { "id": "lg2in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "lg2s", "name": "start", "kind": "property", "direction": "in", "dataType": "int", "value": 1, "properties": { "exposed": true } },
+      { "id": "lg2e", "name": "end", "kind": "property", "direction": "in", "dataType": "int", "value": 5, "properties": { "exposed": true } },
+      { "id": "lg2st", "name": "step", "kind": "property", "direction": "in", "dataType": "int", "value": 1, "properties": { "exposed": true } },
+      { "id": "lg2b", "name": "body", "kind": "flow", "direction": "out", "dataType": "flow", "properties": { "color": "#fbbf24" } },
+      { "id": "lg2i", "name": "index", "kind": "data", "direction": "out", "dataType": "int", "properties": {} },
+      { "id": "lg2c", "name": "completed", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+    ]},
+    { "id": "l3", "type": "string.format", "title": "Format Step", "category": "Strings", "position": { "x": 610, "y": 260 }, "grapes": [
+      { "id": "lg3t", "name": "template", "kind": "property", "direction": "local", "dataType": "string", "value": "Harvested bunch #{a}", "properties": {} },
+      { "id": "lg3a", "name": "a", "kind": "data", "direction": "in", "dataType": "any", "value": 0, "properties": {} },
+      { "id": "lg3b", "name": "b", "kind": "data", "direction": "in", "dataType": "any", "value": "", "properties": {} },
+      { "id": "lg3r", "name": "result", "kind": "data", "direction": "out", "dataType": "string", "properties": {} }
+    ]},
+    { "id": "l4", "type": "io.log", "title": "Log Step", "category": "I/O", "position": { "x": 650, "y": 80 }, "grapes": [
+      { "id": "lg4in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "lg4out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "lg4m", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "", "properties": {} },
+      { "id": "lg4l", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+    ]},
+    { "id": "l5", "type": "io.log", "title": "Done Log", "category": "I/O", "position": { "x": 920, "y": 180 }, "grapes": [
+      { "id": "lg5in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "lg5out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "lg5m", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "Harvest complete!", "properties": {} },
+      { "id": "lg5l", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+    ]}
+  ],
+  "vines": [
+    { "id": "lv1", "from": { "nodeId": "l1", "grapeId": "lg1" }, "to": { "nodeId": "l2", "grapeId": "lg2in" }, "kind": "flow" },
+    { "id": "lv2", "from": { "nodeId": "l2", "grapeId": "lg2b" }, "to": { "nodeId": "l4", "grapeId": "lg4in" }, "kind": "flow" },
+    { "id": "lv3", "from": { "nodeId": "l2", "grapeId": "lg2i" }, "to": { "nodeId": "l3", "grapeId": "lg3a" }, "kind": "data" },
+    { "id": "lv4", "from": { "nodeId": "l3", "grapeId": "lg3r" }, "to": { "nodeId": "l4", "grapeId": "lg4m" }, "kind": "data" },
+    { "id": "lv5", "from": { "nodeId": "l2", "grapeId": "lg2c" }, "to": { "nodeId": "l5", "grapeId": "lg5in" }, "kind": "flow" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": "grapevine/1.0",
+  "name": "Hello GrapeVine",
+  "description": "Minimal Vineyard connecting Start to Greeting Grape and Log Output.",
+  "target": "csharp",
+  "metadata": {
+    "author": "GrapeVine",
+    "version": "1.0.0",
+    "className": "HelloGrapeVine",
+    "namespace": "GrapeVine.Demo",
+    "baseClass": "MonoBehaviour"
+  },
+  "variables": [],
+  "nodes": [
+    { "id": "h1", "type": "event.start", "title": "On Start", "category": "Events", "position": { "x": 100, "y": 140 }, "grapes": [
+      { "id": "hg1", "name": "next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+    ]},
+    { "id": "h2", "type": "value.string", "title": "Greeting Grape", "category": "Values", "position": { "x": 100, "y": 280 }, "grapes": [
+      { "id": "hg2", "name": "value", "kind": "property", "direction": "out", "dataType": "string", "value": "Hello from GrapeVine!", "properties": { "exposed": true } }
+    ]},
+    { "id": "h3", "type": "io.log", "title": "Log Output", "category": "I/O", "position": { "x": 430, "y": 160 }, "grapes": [
+      { "id": "hg3in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+      { "id": "hg3out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+      { "id": "hg3m", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "", "properties": {} },
+      { "id": "hg3l", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+    ]}
+  ],
+  "vines": [
+    { "id": "hv1", "from": { "nodeId": "h1", "grapeId": "hg1" }, "to": { "nodeId": "h3", "grapeId": "hg3in" }, "kind": "flow" },
+    { "id": "hv2", "from": { "nodeId": "h2", "grapeId": "hg2" }, "to": { "nodeId": "h3", "grapeId": "hg3m" }, "kind": "data" }
+  ]
+}

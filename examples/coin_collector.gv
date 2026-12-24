@@ -1,0 +1,86 @@
+{
+  "format": "grapevine/1.0",
+  "name": "Coin Collector Game",
+  "description": "Beginner game example: press Space to collect coins, add to score, and check if you win!",
+  "target": "csharp",
+  "metadata": {
+    "author": "GrapeVine",
+    "version": "1.0.0",
+    "tags": ["beginner", "game", "unity"],
+    "namespace": "Game.Coins",
+    "className": "CoinCollector",
+    "baseClass": "MonoBehaviour"
+  },
+  "variables": [
+    { "id": "v_coins", "name": "score", "dataType": "int", "defaultValue": 20, "exposed": true, "description": "Player score" }
+  ],
+  "nodes": [
+    {
+      "id": "c1", "type": "event.key", "title": "When Key Pressed", "category": "Events", "position": { "x": 60, "y": 110 },
+      "grapes": [
+        { "id": "cg1k", "name": "key", "label": "Key", "kind": "property", "direction": "local", "dataType": "string", "value": "Space", "properties": { "enum": ["Space", "W", "A", "S", "D", "Up", "Down", "Left", "Right", "Enter", "Escape"] } },
+        { "id": "cg1n", "name": "next", "label": "When pressed", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+      ]
+    },
+    {
+      "id": "c2", "type": "var.change", "title": "Add Coin (+10)", "category": "Variables", "position": { "x": 320, "y": 110 },
+      "grapes": [
+        { "id": "cg2in", "name": "in", "label": "Do", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "cg2out", "name": "out", "label": "Next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "cg2v", "name": "varName", "label": "Variable", "kind": "property", "direction": "local", "dataType": "string", "value": "score", "properties": {} },
+        { "id": "cg2a", "name": "amount", "label": "Add Amount", "kind": "property", "direction": "in", "dataType": "float", "value": 10, "properties": { "exposed": true } }
+      ]
+    },
+    {
+      "id": "c3", "type": "var.get", "title": "Read Score", "category": "Variables", "position": { "x": 320, "y": 290 },
+      "grapes": [
+        { "id": "cg3n", "name": "varName", "label": "Variable", "kind": "property", "direction": "local", "dataType": "string", "value": "score", "properties": {} },
+        { "id": "cg3v", "name": "value", "label": "Value", "kind": "data", "direction": "out", "dataType": "any", "properties": {} }
+      ]
+    },
+    {
+      "id": "c4", "type": "logic.compare", "title": "Score >= 30?", "category": "Logic", "position": { "x": 580, "y": 280 },
+      "grapes": [
+        { "id": "cg4op", "name": "op", "label": "Check", "kind": "property", "direction": "local", "dataType": "string", "value": ">=", "properties": { "enum": ["==", "!=", "<", "<=", ">", ">="] } },
+        { "id": "cg4a", "name": "a", "label": "First", "kind": "data", "direction": "in", "dataType": "any", "value": 0, "properties": {} },
+        { "id": "cg4b", "name": "b", "label": "Second", "kind": "data", "direction": "in", "dataType": "any", "value": 30, "properties": {} },
+        { "id": "cg4r", "name": "result", "label": "Is True?", "kind": "data", "direction": "out", "dataType": "bool", "properties": {} }
+      ]
+    },
+    {
+      "id": "c5", "type": "control.branch", "title": "If / Else", "category": "Control", "position": { "x": 600, "y": 100 },
+      "grapes": [
+        { "id": "cg5in", "name": "in", "label": "Check", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "cg5c", "name": "condition", "label": "Condition", "kind": "data", "direction": "in", "dataType": "bool", "value": true, "properties": {} },
+        { "id": "cg5t", "name": "then", "label": "If True", "kind": "flow", "direction": "out", "dataType": "flow", "properties": { "color": "#89d185" } },
+        { "id": "cg5e", "name": "else", "label": "If False", "kind": "flow", "direction": "out", "dataType": "flow", "properties": { "color": "#f14c4c" } }
+      ]
+    },
+    {
+      "id": "c6", "type": "io.log", "title": "Win Message", "category": "Output", "position": { "x": 880, "y": 60 },
+      "grapes": [
+        { "id": "cg6in", "name": "in", "label": "Do", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "cg6out", "name": "out", "label": "Next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "cg6m", "name": "message", "label": "Message", "kind": "data", "direction": "in", "dataType": "any", "value": "You Win! Enough coins collected!", "properties": {} },
+        { "id": "cg6l", "name": "level", "label": "Type", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+      ]
+    },
+    {
+      "id": "c7", "type": "io.log", "title": "Keep Going", "category": "Output", "position": { "x": 880, "y": 230 },
+      "grapes": [
+        { "id": "cg7in", "name": "in", "label": "Do", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "cg7out", "name": "out", "label": "Next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "cg7m", "name": "message", "label": "Message", "kind": "data", "direction": "in", "dataType": "any", "value": "Collect more coins!", "properties": {} },
+        { "id": "cg7l", "name": "level", "label": "Type", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+      ]
+    }
+  ],
+  "vines": [
+    { "id": "cv1", "from": { "nodeId": "c1", "grapeId": "cg1n" }, "to": { "nodeId": "c2", "grapeId": "cg2in" }, "kind": "flow" },
+    { "id": "cv2", "from": { "nodeId": "c2", "grapeId": "cg2out" }, "to": { "nodeId": "c5", "grapeId": "cg5in" }, "kind": "flow" },
+    { "id": "cv3", "from": { "nodeId": "c3", "grapeId": "cg3v" }, "to": { "nodeId": "c4", "grapeId": "cg4a" }, "kind": "data" },
+    { "id": "cv4", "from": { "nodeId": "c4", "grapeId": "cg4r" }, "to": { "nodeId": "c5", "grapeId": "cg5c" }, "kind": "data" },
+    { "id": "cv5", "from": { "nodeId": "c5", "grapeId": "cg5t" }, "to": { "nodeId": "c6", "grapeId": "cg6in" }, "kind": "flow" },
+    { "id": "cv6", "from": { "nodeId": "c5", "grapeId": "cg5e" }, "to": { "nodeId": "c7", "grapeId": "cg7in" }, "kind": "flow" }
+  ]
+}

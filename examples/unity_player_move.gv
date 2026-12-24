@@ -1,0 +1,116 @@
+{
+  "format": "grapevine/1.0",
+  "name": "Unity Player Mover",
+  "description": "Moves a Unity GameObject forward each frame using an exposed speed grape with Range(0, 20).",
+  "target": "csharp",
+  "metadata": {
+    "author": "GrapeVine",
+    "version": "1.0.0",
+    "tags": ["unity", "movement", "3d"],
+    "namespace": "Game.Player",
+    "className": "PlayerMover",
+    "baseClass": "MonoBehaviour"
+  },
+  "variables": [
+    {
+      "id": "var_name",
+      "name": "playerName",
+      "dataType": "string",
+      "defaultValue": "Vintner",
+      "exposed": true,
+      "description": "Display name logged on Start"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n_start",
+      "type": "event.start",
+      "title": "On Start",
+      "category": "Events",
+      "position": { "x": 80, "y": 80 },
+      "grapes": [
+        { "id": "g_start_next", "name": "next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} }
+      ]
+    },
+    {
+      "id": "n_fmt",
+      "type": "string.format",
+      "title": "Format Welcome",
+      "category": "Strings",
+      "position": { "x": 80, "y": 200 },
+      "grapes": [
+        { "id": "g_fmt_tpl", "name": "template", "kind": "property", "direction": "local", "dataType": "string", "value": "Ready, {a}!", "properties": { "description": "Greeting template" } },
+        { "id": "g_fmt_a", "name": "a", "kind": "data", "direction": "in", "dataType": "any", "value": "", "properties": {} },
+        { "id": "g_fmt_b", "name": "b", "kind": "data", "direction": "in", "dataType": "any", "value": "", "properties": {} },
+        { "id": "g_fmt_res", "name": "result", "kind": "data", "direction": "out", "dataType": "string", "properties": {} }
+      ]
+    },
+    {
+      "id": "n_get_name",
+      "type": "var.get",
+      "title": "Get Variable",
+      "category": "Values",
+      "position": { "x": -180, "y": 260 },
+      "grapes": [
+        { "id": "g_gn_name", "name": "varName", "kind": "property", "direction": "local", "dataType": "string", "value": "playerName", "properties": {} },
+        { "id": "g_gn_val", "name": "value", "kind": "data", "direction": "out", "dataType": "any", "properties": {} }
+      ]
+    },
+    {
+      "id": "n_log",
+      "type": "io.log",
+      "title": "Log Output",
+      "category": "I/O",
+      "position": { "x": 390, "y": 80 },
+      "grapes": [
+        { "id": "g_log_in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "g_log_out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "g_log_msg", "name": "message", "kind": "data", "direction": "in", "dataType": "any", "value": "Ready!", "properties": {} },
+        { "id": "g_log_lvl", "name": "level", "kind": "property", "direction": "local", "dataType": "string", "value": "info", "properties": { "enum": ["info", "warn", "error"] } }
+      ]
+    },
+    {
+      "id": "n_update",
+      "type": "event.update",
+      "title": "On Update",
+      "category": "Events",
+      "position": { "x": 80, "y": 410 },
+      "grapes": [
+        { "id": "g_upd_next", "name": "next", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "g_upd_delta", "name": "delta", "kind": "data", "direction": "out", "dataType": "float", "value": 0.016, "properties": { "unit": "s" } }
+      ]
+    },
+    {
+      "id": "n_dir",
+      "type": "value.vec3",
+      "title": "Forward Vector",
+      "category": "Values",
+      "position": { "x": 80, "y": 550 },
+      "grapes": [
+        { "id": "g_dir_val", "name": "value", "kind": "property", "direction": "out", "dataType": "vec3", "value": { "x": 0, "y": 0, "z": 1 }, "properties": { "exposed": true, "description": "Forward axis" } }
+      ]
+    },
+    {
+      "id": "n_move",
+      "type": "unity.transform_move",
+      "title": "Move Transform",
+      "category": "Unity",
+      "position": { "x": 390, "y": 410 },
+      "grapes": [
+        { "id": "g_mv_in", "name": "in", "kind": "flow", "direction": "in", "dataType": "flow", "properties": {} },
+        { "id": "g_mv_out", "name": "out", "kind": "flow", "direction": "out", "dataType": "flow", "properties": {} },
+        { "id": "g_mv_dir", "name": "direction", "kind": "data", "direction": "in", "dataType": "vec3", "value": { "x": 0, "y": 0, "z": 1 }, "properties": {} },
+        { "id": "g_mv_speed", "name": "speed", "kind": "property", "direction": "in", "dataType": "float", "value": 6.5, "properties": { "exposed": true, "min": 0, "max": 20, "step": 0.5, "unit": "m/s", "description": "Player movement speed" } },
+        { "id": "g_mv_delta", "name": "delta", "kind": "data", "direction": "in", "dataType": "float", "value": 0.016, "properties": { "unit": "s" } }
+      ]
+    }
+  ],
+  "vines": [
+    { "id": "v1", "from": { "nodeId": "n_start", "grapeId": "g_start_next" }, "to": { "nodeId": "n_log", "grapeId": "g_log_in" }, "kind": "flow" },
+    { "id": "v2", "from": { "nodeId": "n_get_name", "grapeId": "g_gn_val" }, "to": { "nodeId": "n_fmt", "grapeId": "g_fmt_a" }, "kind": "data" },
+    { "id": "v3", "from": { "nodeId": "n_fmt", "grapeId": "g_fmt_res" }, "to": { "nodeId": "n_log", "grapeId": "g_log_msg" }, "kind": "data" },
+    { "id": "v4", "from": { "nodeId": "n_update", "grapeId": "g_upd_next" }, "to": { "nodeId": "n_move", "grapeId": "g_mv_in" }, "kind": "flow" },
+    { "id": "v5", "from": { "nodeId": "n_update", "grapeId": "g_upd_delta" }, "to": { "nodeId": "n_move", "grapeId": "g_mv_delta" }, "kind": "data" },
+    { "id": "v6", "from": { "nodeId": "n_dir", "grapeId": "g_dir_val" }, "to": { "nodeId": "n_move", "grapeId": "g_mv_dir" }, "kind": "data" }
+  ]
+}
